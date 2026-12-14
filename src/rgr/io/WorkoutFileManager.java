@@ -16,7 +16,7 @@ import java.util.logging.Logger;
 public class WorkoutFileManager {
     private static final Logger LOGGER = Logger.getLogger(WorkoutFileManager.class.getName());
 
-    // Генерирует файл на 320 записей (+ 3 битые строки для проверки отказоустойчивости)
+    // Генерирует файл на 320 записей
     public void generateSampleDataIfMissing(Path path) throws IOException {
         if (Files.exists(path)) {
             return;
