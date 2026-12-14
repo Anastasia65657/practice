@@ -62,21 +62,4 @@ public class Workout {
         return String.format("%s | %-18s | %d x %d x %.1f кг (Тоннаж: %.1f кг)",
                 date, exercise, sets, reps, weight, getTonnage());
     }
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Workout workout = (Workout) o;
-        return sets == workout.sets
-                && reps == workout.reps
-                && Double.compare(weight, workout.weight) == 0
-                && Objects.equals(date, workout.date)
-                && Objects.equals(exercise, workout.exercise);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(date, exercise, sets, reps, weight);
-    }
-
 }

@@ -30,15 +30,15 @@ public class ConcurrencyService {
     public void runRaceConditionDemo(int tThreads, int iterations) throws InterruptedException {
         int expected = tThreads * iterations;
 
-        // 1. Unsafe версия
+        // Unsafe версия
         AirportCounters.UnsafeCounter unsafe = new AirportCounters.UnsafeCounter();
         runWorkers(tThreads, iterations, unsafe::increment);
 
-        // 2. Synchronized версия
+        // Synchronized версия
         AirportCounters.SynchronizedCounter sync = new AirportCounters.SynchronizedCounter();
         runWorkers(tThreads, iterations, sync::increment);
 
-        // 3. AtomicInteger версия
+        // AtomicInteger версия
         AirportCounters.AtomicCounter atomic = new AirportCounters.AtomicCounter();
         runWorkers(tThreads, iterations, atomic::increment);
 
