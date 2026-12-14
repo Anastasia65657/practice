@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 public class WorkoutAnalyticsService {
     private static final Logger LOGGER = Logger.getLogger(WorkoutAnalyticsService.class.getName());
 
-    // 1. Многопоточная аналитика: по одному Callable на каждое упражнение -> invokeAll -> слияние в Map
+    // Многопоточная аналитика: по одному Callable на каждое упражнение -> invokeAll -> слияние в Map
     public Map<String, ExerciseSummary> analyzeExercisesParallel(List<Workout> workouts, int poolSize)
             throws InterruptedException, ExecutionException {
 
@@ -84,7 +84,7 @@ public class WorkoutAnalyticsService {
         return new ExerciseSummary(exercise, totalTonnage, maxWeight, maxWeightByDate);
     }
 
-    // 2. Суммарный тоннаж за указанный период [from; to]
+    // Суммарный тоннаж за указанный период [from; to]
     public double calculateTonnageForPeriod(List<Workout> workouts, LocalDate from, LocalDate to) {
         return workouts.stream()
                 .filter(w -> !w.getDate().isBefore(from) && !w.getDate().isAfter(to))
@@ -92,7 +92,7 @@ public class WorkoutAnalyticsService {
                 .sum();
     }
 
-    // 3. Топ-N упражнений по суммарному объёму (тоннажу)
+    // Топ-N упражнений по суммарному объёму (тоннажу)
     public List<ExerciseSummary> getTopExercisesByVolume(Map<String, ExerciseSummary> summaries, int topN) {
         return summaries.values().stream()
                 .sorted(Comparator.comparingDouble(ExerciseSummary::getTotalTonnage).reversed())

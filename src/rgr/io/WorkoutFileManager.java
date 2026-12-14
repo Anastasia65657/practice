@@ -39,8 +39,8 @@ public class WorkoutFileManager {
         for (int i = 0; i < 320; i++) {
             int exIdx = i % exercises.length;
             LocalDate date = startDate.plusDays(i / 4);
-            int sets = 3 + random.nextInt(3);       // 3..5 подходов
-            int reps = 6 + random.nextInt(7);       // 6..12 повторений
+            int sets = 3 + random.nextInt(3);
+            int reps = 6 + random.nextInt(7);
             // Имитация постепенного роста рабочих весов
             double progress = (i / 30) * 2.5;
             double weight = baseWeights[exIdx] + progress + (random.nextInt(3) * 2.5);
