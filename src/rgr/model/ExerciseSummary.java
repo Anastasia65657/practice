@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.util.Map;
 
 public class ExerciseSummary {
-    private final String exercise;
-    private final double totalTonnage;
-    private final double maxWeight;
+    private final String exercise; //упражнения
+    private final double totalTonnage; //общий тоннаж
+    private final double maxWeight; //максимальный вес
     private final Map<LocalDate, Double> maxWeightByDate;
 
     public ExerciseSummary(String exercise, double totalTonnage, double maxWeight,

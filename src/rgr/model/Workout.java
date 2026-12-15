@@ -5,11 +5,11 @@ import java.time.format.DateTimeParseException;
 import java.util.Objects;
 
 public class Workout {
-    private final LocalDate date;//дата
-    private final String exercise;//
-    private final int sets;//
-    private final int reps;//
-    private final double weight;//вес
+    private final LocalDate date; //дата
+    private final String exercise; //название упражнения
+    private final int sets; //кол-во подходов
+    private final int reps; //кол-во повторений
+    private final double weight; //вес
 
     public Workout(LocalDate date, String exercise, int sets, int reps, double weight) {
         if (date == null) {

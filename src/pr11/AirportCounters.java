@@ -4,7 +4,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class AirportCounters {
 
-    // Версия 1: Unsafe-счётчик (состояние гонки / Race Condition)
+    // Версия 1: Unsafe-счётчик (состояние гонки)
     public static class UnsafeCounter {
         private int boards = 0;
 
